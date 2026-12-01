@@ -23,4 +23,13 @@ Generated from the operation manifest. Operation IDs identify the wire contract,
 | `renameConversationGroup` | `PATCH /api/agents/channel/openapi/v1/{channelId}/chat/conversation-groups/{groupId}` | 重命名会话分组 / Rename conversation group | ConversationGroupNameInput | ConversationGroup |
 | `deleteConversationGroup` | `DELETE /api/agents/channel/openapi/v1/{channelId}/chat/conversation-groups/{groupId}` | 删除会话分组 / Delete conversation group | — | ConversationGroupDeleted |
 | `moveConversationToGroup` | `PATCH /api/agents/channel/openapi/v1/{channelId}/chat/conversations/{conversationId}/group` | 移动会话分组 / Move conversation to group | UpdateConversationGroupInput | ConversationMetadata |
+| `listConversationSchedules` | `GET /api/agents/channel/openapi/v1/{channelId}/chat/conversations/{conversationId}/schedules` | 查询会话日程 / List conversation schedules | — | ConversationSchedulePage |
+| `getConversationSchedule` | `GET /api/agents/channel/openapi/v1/{channelId}/chat/conversations/{conversationId}/schedules/{scheduleUk}` | 读取日程详情 / Get a conversation schedule | — | ConversationSchedule |
+| `updateConversationSchedule` | `PATCH /api/agents/channel/openapi/v1/{channelId}/chat/conversations/{conversationId}/schedules/{scheduleUk}` | 编辑日程 / Update a conversation schedule | UpdateConversationScheduleInput | ConversationSchedule |
+| `listConversationScheduleFires` | `GET /api/agents/channel/openapi/v1/{channelId}/chat/conversations/{conversationId}/schedules/{scheduleUk}/fires` | 查询日程触发记录 / List schedule fire history | — | ConversationScheduleFirePage |
+| `pauseConversationSchedule` | `POST /api/agents/channel/openapi/v1/{channelId}/chat/conversations/{conversationId}/schedules/{scheduleUk}/pause` | 暂停日程 / Pause a conversation schedule | PauseConversationScheduleInput | ConversationSchedule |
+| `resumeConversationSchedule` | `POST /api/agents/channel/openapi/v1/{channelId}/chat/conversations/{conversationId}/schedules/{scheduleUk}/resume` | 恢复日程 / Resume a conversation schedule | ResumeConversationScheduleInput | ConversationSchedule |
+| `cancelConversationSchedule` | `POST /api/agents/channel/openapi/v1/{channelId}/chat/conversations/{conversationId}/schedules/{scheduleUk}/cancel` | 取消日程 / Cancel a conversation schedule | CancelConversationScheduleInput | ConversationSchedule |
+| `listConversationReferenceCandidates` | `GET /api/agents/channel/openapi/v1/{channelId}/chat/conversation-reference-candidates` | 查询可引用会话 / List referenceable conversations | — | ConversationReferenceCandidateList |
+| `getConversationExecution` | `GET /api/agents/channel/openapi/v1/{channelId}/chat/conversations/{conversationId}/execution` | 读取执行状态 / Get conversation execution state | — | ConversationExecutionState |
 

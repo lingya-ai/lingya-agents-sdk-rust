@@ -11,6 +11,8 @@ Name | Type | Description | Notes
 **context_window_usage** | Option<[**models::ConversationContextUsage**](ConversationContextUsage.md)> | 字段 contextWindowUsage / context window usage field。 | [optional]
 **artifacts** | [**Vec<models::ArtifactInfo>**](ArtifactInfo.md) | 字段 artifacts / artifacts field。 |
 **non_file_artifacts** | [**Vec<models::WorkspaceNonFileArtifact>**](WorkspaceNonFileArtifact.md) | 字段 nonFileArtifacts / non file artifacts field。 |
+**conflict_paths** | Option<**Vec<String>**> | 字段 conflictPaths / conflict paths field。 | [optional]
+**created_time** | Option<**chrono::DateTime<chrono::FixedOffset>**> | 创建时间 / creation time。 | [optional]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

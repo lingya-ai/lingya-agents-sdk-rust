@@ -111,6 +111,8 @@ pub struct ListConversationsOptions {
     pub group_filter: Option<String>,
     /// groupFilter 为 GROUP 时必填。 / Required when groupFilter is GROUP.
     pub group_id: Option<i64>,
+    /// 置顶筛选；为空表示不筛选。 / Pinned filter; empty means no filter.
+    pub pinned: Option<bool>,
 }
 
 /// 分页读取 SQL 结果 / Get paged SQL results 的查询参数和请求头。 / Query values and headers for `get_sql_query_result`.
@@ -271,6 +273,84 @@ pub struct GetGoalHistoryOptions {
     pub page: Option<i32>,
     /// 单页记录数。 / Number of records per page.
     pub size: Option<i32>,
+}
+
+/// 查询会话日程 / List conversation schedules 的查询参数和请求头。 / Query values and headers for `list_conversation_schedules`.
+#[derive(Clone, Debug, Default)]
+pub struct ListConversationSchedulesOptions {
+    /// 分页信息 / page metadata。
+    pub page: Option<i32>,
+    /// 单页记录数。 / Number of records per page.
+    pub size: Option<i32>,
+    /// 字段 includeTerminal / include terminal field。
+    pub include_terminal: Option<bool>,
+}
+
+/// 查询日程触发记录 / List schedule fire history 的查询参数和请求头。 / Query values and headers for `list_conversation_schedule_fires`.
+#[derive(Clone, Debug, Default)]
+pub struct ListConversationScheduleFiresOptions {
+    /// 分页信息 / page metadata。
+    pub page: Option<i32>,
+    /// 单页记录数。 / Number of records per page.
+    pub size: Option<i32>,
+}
+
+/// 查询可引用会话 / List referenceable conversations 的查询参数和请求头。 / Query values and headers for `list_conversation_reference_candidates`.
+#[derive(Clone, Debug, Default)]
+pub struct ListConversationReferenceCandidatesOptions {
+    /// 字段 currentConversationId / current conversation id field。
+    pub current_conversation_id: Option<String>,
+    /// 用户问题 / user query。
+    pub query: Option<String>,
+    /// 字段 limit / limit field。
+    pub limit: Option<i32>,
+}
+
+/// 读取协作子会话 / Get a collaboration child conversation 的查询参数和请求头。 / Query values and headers for `get_collaboration_child_conversation`.
+#[derive(Clone, Debug, Default)]
+pub struct GetCollaborationChildConversationOptions {
+    /// 从 0 开始的页码。 / Zero-based page index.
+    pub current: Option<i32>,
+    /// 单页记录数。 / Number of records per page.
+    pub size: Option<i32>,
+    /// 排序字段列表。 / Ordered list of sort fields.
+    pub order_by: Option<Vec<String>>,
+    /// 排序方向。 / Sort direction.
+    pub order_direction: Option<SortDirection>,
+    /// 空值排序策略。 / Null ordering strategy.
+    pub order_null_handling: Option<NullOrdering>,
+    /// 标题或正文检索关键字。 / Title or content search keyword.
+    pub keyword: Option<String>,
+}
+
+/// 增量同步协作子会话消息 / Sync collaboration child messages 的查询参数和请求头。 / Query values and headers for `sync_collaboration_child_messages`.
+#[derive(Clone, Debug, Default)]
+pub struct SyncCollaborationChildMessagesOptions {
+    /// 通知消息同步游标。 / Notification-message sync cursor.
+    pub after_message_id: Option<String>,
+    /// 单页记录数。 / Number of records per page.
+    pub size: Option<i32>,
+}
+
+/// 查询工作区文件版本 / List workspace file versions 的查询参数和请求头。 / Query values and headers for `list_workspace_file_versions`.
+#[derive(Clone, Debug)]
+pub struct ListWorkspaceFileVersionsOptions {
+    /// 从 0 开始的页码。 / Zero-based page index.
+    pub current: Option<i32>,
+    /// 单页记录数。 / Number of records per page.
+    pub size: Option<i32>,
+    /// 排序字段列表。 / Ordered list of sort fields.
+    pub order_by: Option<Vec<String>>,
+    /// 排序方向。 / Sort direction.
+    pub order_direction: Option<SortDirection>,
+    /// 空值排序策略。 / Null ordering strategy.
+    pub order_null_handling: Option<NullOrdering>,
+    /// 标题或正文检索关键字。 / Title or content search keyword.
+    pub keyword: Option<String>,
+    /// 工作区相对文件路径。 / Workspace-relative file path.
+    pub path: String,
+    /// 字段 includeDeleted / include deleted field。
+    pub include_deleted: Option<bool>,
 }
 
 /// configuration 分组的 channel 绑定接口。 / Channel-bound configuration operations.
@@ -561,6 +641,24 @@ impl<'a> ChatApi<'a> {
             )
             .await
     }
+
+    /// 转写已上传音频 / Transcribe an uploaded audio file
+    ///
+    /// * `input` - 转写已上传音频 / Transcribe an uploaded audio file 的强类型请求体。 / Typed request body for `transcribe_speech`.
+    pub async fn transcribe_speech(
+        &self,
+        input: &models::SpeechTranscriptionInput,
+    ) -> Result<models::SpeechTranscription, ApiError> {
+        let suffix = "/speech/transcriptions".to_owned();
+        self.client
+            .request_model_internal(
+                Method::POST,
+                &suffix,
+                Some(serde_json::to_string(input)?),
+                &[],
+            )
+            .await
+    }
 }
 
 /// conversations 分组的 channel 绑定接口。 / Channel-bound conversations operations.
@@ -620,6 +718,7 @@ impl<'a> ConversationsApi<'a> {
     /// * `keyword` - 标题或正文检索关键字。 / Title or content search keyword.
     /// * `group_filter` - 字段 groupFilter / group filter field。
     /// * `group_id` - groupFilter 为 GROUP 时必填。 / Required when groupFilter is GROUP.
+    /// * `pinned` - 置顶筛选；为空表示不筛选。 / Pinned filter; empty means no filter.
     pub async fn list_conversations(
         &self,
         options: &ListConversationsOptions,
@@ -643,6 +742,9 @@ impl<'a> ConversationsApi<'a> {
         }
         if let Some(value) = &options.group_id {
             query.push(QueryParameter::new("groupId", value.to_string()));
+        }
+        if let Some(value) = &options.pinned {
+            query.push(QueryParameter::new("pinned", value.to_string()));
         }
         self.client
             .request_model_internal(Method::GET, &suffix, None, &query)
@@ -861,6 +963,229 @@ impl<'a> ConversationsApi<'a> {
                 Some(serde_json::to_string(input)?),
                 &[],
             )
+            .await
+    }
+
+    /// 查询会话日程 / List conversation schedules
+    ///
+    /// * `conversation_id` - 会话 ID；必须属于当前外部用户。 / Conversation ID owned by the current external user.
+    /// * `page` - 分页信息 / page metadata。
+    /// * `size` - 单页记录数。 / Number of records per page.
+    /// * `include_terminal` - 字段 includeTerminal / include terminal field。
+    pub async fn list_conversation_schedules(
+        &self,
+        conversation_id: &str,
+        options: &ListConversationSchedulesOptions,
+    ) -> Result<models::ConversationSchedulePage, ApiError> {
+        let suffix = format!(
+            "/conversations/{}/schedules",
+            encode_path_segment(conversation_id)
+        );
+        let mut query = Vec::new();
+        if let Some(value) = &options.page {
+            query.push(QueryParameter::new("page", value.to_string()));
+        }
+        if let Some(value) = &options.size {
+            query.push(QueryParameter::new("size", value.to_string()));
+        }
+        if let Some(value) = &options.include_terminal {
+            query.push(QueryParameter::new("includeTerminal", value.to_string()));
+        }
+        self.client
+            .request_model_internal(Method::GET, &suffix, None, &query)
+            .await
+    }
+
+    /// 读取日程详情 / Get a conversation schedule
+    ///
+    /// * `conversation_id` - 会话 ID；必须属于当前外部用户。 / Conversation ID owned by the current external user.
+    /// * `schedule_uk` - 字段 scheduleUk / schedule uk field。
+    pub async fn get_conversation_schedule(
+        &self,
+        conversation_id: &str,
+        schedule_uk: &str,
+    ) -> Result<models::ConversationSchedule, ApiError> {
+        let suffix = format!(
+            "/conversations/{}/schedules/{}",
+            encode_path_segment(conversation_id),
+            encode_path_segment(schedule_uk)
+        );
+        self.client
+            .request_model_internal(Method::GET, &suffix, None, &[])
+            .await
+    }
+
+    /// 编辑日程 / Update a conversation schedule
+    ///
+    /// * `conversation_id` - 会话 ID；必须属于当前外部用户。 / Conversation ID owned by the current external user.
+    /// * `schedule_uk` - 字段 scheduleUk / schedule uk field。
+    /// * `input` - 编辑日程 / Update a conversation schedule 的强类型请求体。 / Typed request body for `update_conversation_schedule`.
+    pub async fn update_conversation_schedule(
+        &self,
+        conversation_id: &str,
+        schedule_uk: &str,
+        input: &models::UpdateConversationScheduleInput,
+    ) -> Result<models::ConversationSchedule, ApiError> {
+        let suffix = format!(
+            "/conversations/{}/schedules/{}",
+            encode_path_segment(conversation_id),
+            encode_path_segment(schedule_uk)
+        );
+        self.client
+            .request_model_internal(
+                Method::PATCH,
+                &suffix,
+                Some(serde_json::to_string(input)?),
+                &[],
+            )
+            .await
+    }
+
+    /// 查询日程触发记录 / List schedule fire history
+    ///
+    /// * `conversation_id` - 会话 ID；必须属于当前外部用户。 / Conversation ID owned by the current external user.
+    /// * `schedule_uk` - 字段 scheduleUk / schedule uk field。
+    /// * `page` - 分页信息 / page metadata。
+    /// * `size` - 单页记录数。 / Number of records per page.
+    pub async fn list_conversation_schedule_fires(
+        &self,
+        conversation_id: &str,
+        schedule_uk: &str,
+        options: &ListConversationScheduleFiresOptions,
+    ) -> Result<models::ConversationScheduleFirePage, ApiError> {
+        let suffix = format!(
+            "/conversations/{}/schedules/{}/fires",
+            encode_path_segment(conversation_id),
+            encode_path_segment(schedule_uk)
+        );
+        let mut query = Vec::new();
+        if let Some(value) = &options.page {
+            query.push(QueryParameter::new("page", value.to_string()));
+        }
+        if let Some(value) = &options.size {
+            query.push(QueryParameter::new("size", value.to_string()));
+        }
+        self.client
+            .request_model_internal(Method::GET, &suffix, None, &query)
+            .await
+    }
+
+    /// 暂停日程 / Pause a conversation schedule
+    ///
+    /// * `conversation_id` - 会话 ID；必须属于当前外部用户。 / Conversation ID owned by the current external user.
+    /// * `schedule_uk` - 字段 scheduleUk / schedule uk field。
+    /// * `input` - 暂停日程 / Pause a conversation schedule 的强类型请求体。 / Typed request body for `pause_conversation_schedule`.
+    pub async fn pause_conversation_schedule(
+        &self,
+        conversation_id: &str,
+        schedule_uk: &str,
+        input: &models::PauseConversationScheduleInput,
+    ) -> Result<models::ConversationSchedule, ApiError> {
+        let suffix = format!(
+            "/conversations/{}/schedules/{}/pause",
+            encode_path_segment(conversation_id),
+            encode_path_segment(schedule_uk)
+        );
+        self.client
+            .request_model_internal(
+                Method::POST,
+                &suffix,
+                Some(serde_json::to_string(input)?),
+                &[],
+            )
+            .await
+    }
+
+    /// 恢复日程 / Resume a conversation schedule
+    ///
+    /// * `conversation_id` - 会话 ID；必须属于当前外部用户。 / Conversation ID owned by the current external user.
+    /// * `schedule_uk` - 字段 scheduleUk / schedule uk field。
+    /// * `input` - 恢复日程 / Resume a conversation schedule 的强类型请求体。 / Typed request body for `resume_conversation_schedule`.
+    pub async fn resume_conversation_schedule(
+        &self,
+        conversation_id: &str,
+        schedule_uk: &str,
+        input: &models::ResumeConversationScheduleInput,
+    ) -> Result<models::ConversationSchedule, ApiError> {
+        let suffix = format!(
+            "/conversations/{}/schedules/{}/resume",
+            encode_path_segment(conversation_id),
+            encode_path_segment(schedule_uk)
+        );
+        self.client
+            .request_model_internal(
+                Method::POST,
+                &suffix,
+                Some(serde_json::to_string(input)?),
+                &[],
+            )
+            .await
+    }
+
+    /// 取消日程 / Cancel a conversation schedule
+    ///
+    /// * `conversation_id` - 会话 ID；必须属于当前外部用户。 / Conversation ID owned by the current external user.
+    /// * `schedule_uk` - 字段 scheduleUk / schedule uk field。
+    /// * `input` - 取消日程 / Cancel a conversation schedule 的强类型请求体。 / Typed request body for `cancel_conversation_schedule`.
+    pub async fn cancel_conversation_schedule(
+        &self,
+        conversation_id: &str,
+        schedule_uk: &str,
+        input: &models::CancelConversationScheduleInput,
+    ) -> Result<models::ConversationSchedule, ApiError> {
+        let suffix = format!(
+            "/conversations/{}/schedules/{}/cancel",
+            encode_path_segment(conversation_id),
+            encode_path_segment(schedule_uk)
+        );
+        self.client
+            .request_model_internal(
+                Method::POST,
+                &suffix,
+                Some(serde_json::to_string(input)?),
+                &[],
+            )
+            .await
+    }
+
+    /// 查询可引用会话 / List referenceable conversations
+    ///
+    /// * `current_conversation_id` - 字段 currentConversationId / current conversation id field。
+    /// * `query` - 用户问题 / user query。
+    /// * `limit` - 字段 limit / limit field。
+    pub async fn list_conversation_reference_candidates(
+        &self,
+        options: &ListConversationReferenceCandidatesOptions,
+    ) -> Result<models::ConversationReferenceCandidateList, ApiError> {
+        let suffix = "/conversation-reference-candidates".to_owned();
+        let mut query = Vec::new();
+        if let Some(value) = &options.current_conversation_id {
+            query.push(QueryParameter::new("currentConversationId", value.as_str()));
+        }
+        if let Some(value) = &options.query {
+            query.push(QueryParameter::new("query", value.as_str()));
+        }
+        if let Some(value) = &options.limit {
+            query.push(QueryParameter::new("limit", value.to_string()));
+        }
+        self.client
+            .request_model_internal(Method::GET, &suffix, None, &query)
+            .await
+    }
+
+    /// 读取执行状态 / Get conversation execution state
+    ///
+    /// * `conversation_id` - 会话 ID；必须属于当前外部用户。 / Conversation ID owned by the current external user.
+    pub async fn get_conversation_execution(
+        &self,
+        conversation_id: &str,
+    ) -> Result<models::ConversationExecutionState, ApiError> {
+        let suffix = format!(
+            "/conversations/{}/execution",
+            encode_path_segment(conversation_id)
+        );
+        self.client
+            .request_model_internal(Method::GET, &suffix, None, &[])
             .await
     }
 }
@@ -1265,6 +1590,32 @@ impl<'a> MessagesApi<'a> {
             .await
     }
 
+    /// 调整排队消息 / Update a queued message
+    ///
+    /// * `conversation_id` - 会话 ID；必须属于当前外部用户。 / Conversation ID owned by the current external user.
+    /// * `message_id` - 用户消息 ID；必须属于指定会话。 / User-message ID owned by the specified conversation.
+    /// * `input` - 调整排队消息 / Update a queued message 的强类型请求体。 / Typed request body for `update_queued_message`.
+    pub async fn update_queued_message(
+        &self,
+        conversation_id: &str,
+        message_id: &str,
+        input: &models::AgentQueueActionInput,
+    ) -> Result<models::ConversationMessage, ApiError> {
+        let suffix = format!(
+            "/conversations/{}/messages/{}/queue",
+            encode_path_segment(conversation_id),
+            encode_path_segment(message_id)
+        );
+        self.client
+            .request_model_internal(
+                Method::PATCH,
+                &suffix,
+                Some(serde_json::to_string(input)?),
+                &[],
+            )
+            .await
+    }
+
     /// 增量同步消息 / Sync conversation messages
     ///
     /// * `conversation_id` - 会话 ID；必须属于当前外部用户。 / Conversation ID owned by the current external user.
@@ -1278,6 +1629,106 @@ impl<'a> MessagesApi<'a> {
         let suffix = format!(
             "/conversations/{}/messages/sync",
             encode_path_segment(conversation_id)
+        );
+        let mut query = Vec::new();
+        if let Some(value) = &options.after_message_id {
+            query.push(QueryParameter::new("afterMessageId", value.as_str()));
+        }
+        if let Some(value) = &options.size {
+            query.push(QueryParameter::new("size", value.to_string()));
+        }
+        self.client
+            .request_model_internal(Method::GET, &suffix, None, &query)
+            .await
+    }
+
+    /// 读取协作子会话 / Get a collaboration child conversation
+    ///
+    /// * `conversation_id` - 会话 ID；必须属于当前外部用户。 / Conversation ID owned by the current external user.
+    /// * `child_conversation_id` - 字段 childConversationId / child conversation id field。
+    /// * `current` - 从 0 开始的页码。 / Zero-based page index.
+    /// * `size` - 单页记录数。 / Number of records per page.
+    /// * `order_by` - 排序字段列表。 / Ordered list of sort fields.
+    /// * `order_direction` - 排序方向。 / Sort direction.
+    /// * `order_null_handling` - 空值排序策略。 / Null ordering strategy.
+    /// * `keyword` - 标题或正文检索关键字。 / Title or content search keyword.
+    pub async fn get_collaboration_child_conversation(
+        &self,
+        conversation_id: &str,
+        child_conversation_id: &str,
+        options: &GetCollaborationChildConversationOptions,
+    ) -> Result<models::CollaborationChildConversation, ApiError> {
+        let suffix = format!(
+            "/conversations/{}/collaboration/children/{}",
+            encode_path_segment(conversation_id),
+            encode_path_segment(child_conversation_id)
+        );
+        let mut query = Vec::new();
+        if let Some(value) = &options.current {
+            query.push(QueryParameter::new("current", value.to_string()));
+        }
+        if let Some(value) = &options.size {
+            query.push(QueryParameter::new("size", value.to_string()));
+        }
+        for value in options.order_by.as_deref().unwrap_or(&[]) {
+            query.push(QueryParameter::new("orderBy", value));
+        }
+        if let Some(value) = &options.order_direction {
+            query.push(QueryParameter::new("orderDirection", value.as_str()));
+        }
+        if let Some(value) = &options.order_null_handling {
+            query.push(QueryParameter::new("orderNullHandling", value.as_str()));
+        }
+        if let Some(value) = &options.keyword {
+            query.push(QueryParameter::new("keyword", value.as_str()));
+        }
+        self.client
+            .request_model_internal(Method::GET, &suffix, None, &query)
+            .await
+    }
+
+    /// 批量读取协作子会话事件 / Get collaboration child events in batch
+    ///
+    /// * `conversation_id` - 会话 ID；必须属于当前外部用户。 / Conversation ID owned by the current external user.
+    /// * `child_conversation_id` - 字段 childConversationId / child conversation id field。
+    /// * `input` - 批量读取协作子会话事件 / Get collaboration child events in batch 的强类型请求体。 / Typed request body for `get_collaboration_child_events_batch`.
+    pub async fn get_collaboration_child_events_batch(
+        &self,
+        conversation_id: &str,
+        child_conversation_id: &str,
+        input: &models::AiChatEventsBatchInput,
+    ) -> Result<models::AiChatEventsBatch, ApiError> {
+        let suffix = format!(
+            "/conversations/{}/collaboration/children/{}/events/batch",
+            encode_path_segment(conversation_id),
+            encode_path_segment(child_conversation_id)
+        );
+        self.client
+            .request_model_internal(
+                Method::POST,
+                &suffix,
+                Some(serde_json::to_string(input)?),
+                &[],
+            )
+            .await
+    }
+
+    /// 增量同步协作子会话消息 / Sync collaboration child messages
+    ///
+    /// * `conversation_id` - 会话 ID；必须属于当前外部用户。 / Conversation ID owned by the current external user.
+    /// * `child_conversation_id` - 字段 childConversationId / child conversation id field。
+    /// * `after_message_id` - 通知消息同步游标。 / Notification-message sync cursor.
+    /// * `size` - 单页记录数。 / Number of records per page.
+    pub async fn sync_collaboration_child_messages(
+        &self,
+        conversation_id: &str,
+        child_conversation_id: &str,
+        options: &SyncCollaborationChildMessagesOptions,
+    ) -> Result<models::ConversationMessageSync, ApiError> {
+        let suffix = format!(
+            "/conversations/{}/collaboration/children/{}/messages/sync",
+            encode_path_segment(conversation_id),
+            encode_path_segment(child_conversation_id)
         );
         let mut query = Vec::new();
         if let Some(value) = &options.after_message_id {
@@ -1360,7 +1811,7 @@ impl<'a> InteractionsApi<'a> {
     pub async fn approve_plan(
         &self,
         input: &models::PlanApprovalInput,
-    ) -> Result<models::OperationResult, ApiError> {
+    ) -> Result<models::PlanApprovalResult, ApiError> {
         let suffix = "/plan/approve".to_owned();
         self.client
             .request_model_internal(
@@ -1688,6 +2139,54 @@ impl<'a> WorkspaceApi<'a> {
         );
         let mut query = Vec::new();
         query.push(QueryParameter::new("path", options.path.to_string()));
+        self.client
+            .request_model_internal(Method::GET, &suffix, None, &query)
+            .await
+    }
+
+    /// 查询工作区文件版本 / List workspace file versions
+    ///
+    /// * `conversation_id` - 会话 ID；必须属于当前外部用户。 / Conversation ID owned by the current external user.
+    /// * `current` - 从 0 开始的页码。 / Zero-based page index.
+    /// * `size` - 单页记录数。 / Number of records per page.
+    /// * `order_by` - 排序字段列表。 / Ordered list of sort fields.
+    /// * `order_direction` - 排序方向。 / Sort direction.
+    /// * `order_null_handling` - 空值排序策略。 / Null ordering strategy.
+    /// * `keyword` - 标题或正文检索关键字。 / Title or content search keyword.
+    /// * `path` - 工作区相对文件路径。 / Workspace-relative file path.
+    /// * `include_deleted` - 字段 includeDeleted / include deleted field。
+    pub async fn list_workspace_file_versions(
+        &self,
+        conversation_id: &str,
+        options: &ListWorkspaceFileVersionsOptions,
+    ) -> Result<models::WorkspaceFileVersionPage, ApiError> {
+        let suffix = format!(
+            "/conversations/{}/workspace/files/versions",
+            encode_path_segment(conversation_id)
+        );
+        let mut query = Vec::new();
+        if let Some(value) = &options.current {
+            query.push(QueryParameter::new("current", value.to_string()));
+        }
+        if let Some(value) = &options.size {
+            query.push(QueryParameter::new("size", value.to_string()));
+        }
+        for value in options.order_by.as_deref().unwrap_or(&[]) {
+            query.push(QueryParameter::new("orderBy", value));
+        }
+        if let Some(value) = &options.order_direction {
+            query.push(QueryParameter::new("orderDirection", value.as_str()));
+        }
+        if let Some(value) = &options.order_null_handling {
+            query.push(QueryParameter::new("orderNullHandling", value.as_str()));
+        }
+        if let Some(value) = &options.keyword {
+            query.push(QueryParameter::new("keyword", value.as_str()));
+        }
+        query.push(QueryParameter::new("path", options.path.to_string()));
+        if let Some(value) = &options.include_deleted {
+            query.push(QueryParameter::new("includeDeleted", value.to_string()));
+        }
         self.client
             .request_model_internal(Method::GET, &suffix, None, &query)
             .await

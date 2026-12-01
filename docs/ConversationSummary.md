@@ -17,7 +17,7 @@ Name | Type | Description | Notes
 **created_time** | **chrono::DateTime<chrono::FixedOffset>** | 创建时间 / creation time。 |
 **last_update_time** | **chrono::DateTime<chrono::FixedOffset>** | 最后更新时间 / last update time。 |
 **group_id** | Option<**i64**> | 字段 groupId / group id field。 | [optional]
-**group_name** | Option<**String**> | 字段 groupName / group name field。 | [optional]
+**group_name** | Option<**String**> | 字段 contentMd5 / content md5 field。 | [optional]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.1.0 - 2026-12-01
+
+- Contract 1.1.0 covers all 79 OpenAPI-channel operations (was 64).
+- Add conversation schedules: `conversations().list_conversation_schedules`, `get_conversation_schedule`, `list_conversation_schedule_fires`, `pause_conversation_schedule`, `resume_conversation_schedule`, `update_conversation_schedule` and `cancel_conversation_schedule`.
+- Add `chat().transcribe_speech`, collaboration child reads (`get_collaboration_child_conversation`, `get_collaboration_child_events_batch`, `sync_collaboration_child_messages`), `conversations().get_conversation_execution`, `messages().update_queued_message`, `workspace().list_workspace_file_versions` and `conversations().list_conversation_reference_candidates`.
+- Models: `AiChatInput` gains `reference_conversations`, `conversation_group_id` and `client_message_id`; `AgentsConfig` gains `conversation_schedule`, `speech` and `asr_config_id`; `ConversationMessage` gains `execution_started_time`, `terminal_time` and `placement`; `ConversationUserMessage.text` is nullable and gains `reference_conversations`; `WorkspaceFile` gains `content_md5`/`content_sha256` and nullable `mime_type`; `SubagentTask` gains `kind`; `SubagentTaskSync` gains collaboration fields; `GeneratePreSignedUrlInput` gains `metadata`.
+- SSE: add the `user-steer` event and `created_time` on `user-query`; `end` gains `conflict_paths` and `created_time`.
+- Conversation listing gains the `pinned` filter.
+
 ## 1.0.0 - 2026-10-23
 
 - First stable release against contract 1.0.0; the HTTP base path is unchanged.

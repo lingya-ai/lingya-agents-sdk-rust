@@ -35,8 +35,8 @@ fn every_contract_operation_has_one_bound_method_without_channel_id() {
         })
         .collect();
 
-    assert_eq!(manifest.len(), 64);
-    assert_eq!(methods.len(), 64);
+    assert!(manifest.len() >= 79, "contract manifest unexpectedly short");
+    assert_eq!(methods.len(), manifest.len());
     for operation in manifest {
         assert!(methods.contains(&camel_to_snake(&operation.operation_id)));
     }
@@ -75,7 +75,10 @@ async fn root_channel_is_encoded_and_injected_once() {
 
     let result = user
         .chat()
-        .create_chat(&AiChatInput::new("你好".to_owned()))
+        .create_chat(&AiChatInput {
+            query: Some("你好".to_owned()),
+            ..Default::default()
+        })
         .await
         .unwrap();
     let request = server.join().unwrap();

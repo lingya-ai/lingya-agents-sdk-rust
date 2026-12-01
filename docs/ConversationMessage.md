@@ -18,6 +18,9 @@ Name | Type | Description | Notes
 **last_update_time** | **chrono::DateTime<chrono::FixedOffset>** | 最后更新时间 / last update time。 |
 **execution_type** | **String** | 字段 executionType / execution type field。 |
 **parent_message_id** | Option<**String**> | 字段 parentMessageId / parent message id field。 | [optional]
+**execution_started_time** | Option<**chrono::DateTime<chrono::FixedOffset>**> | 字段 executionStartedTime / execution started time field。 | [optional]
+**terminal_time** | Option<**chrono::DateTime<chrono::FixedOffset>**> | 字段 terminalTime / terminal time field。 | [optional]
+**placement** | Option<**Placement**> | 字段 placement / placement field。 (enum: STEERING) | [optional]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

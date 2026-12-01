@@ -6,7 +6,7 @@ Generated from the operation manifest. Operation IDs identify the wire contract,
 
 | operationId | HTTP | 说明 / Summary | Body schema | Response |
 | --- | --- | --- | --- | --- |
-| `approvePlan` | `POST /api/agents/channel/openapi/v1/{channelId}/chat/plan/approve` | 提交计划审批 / Submit plan approval | PlanApprovalInput | OperationResult |
+| `approvePlan` | `POST /api/agents/channel/openapi/v1/{channelId}/chat/plan/approve` | 提交计划审批 / Submit plan approval | PlanApprovalInput | PlanApprovalResult |
 | `getPlanStatus` | `GET /api/agents/channel/openapi/v1/{channelId}/chat/plan/{planId}/status` | 查询计划审批状态 / Get plan approval status | — | PlanStatus |
 | `getUserInputStatus` | `GET /api/agents/channel/openapi/v1/{channelId}/chat/user-input/{questionId}/status` | 查询用户问答状态 / Get user-input status | — | UserInputStatus |
 | `answerUserInput` | `POST /api/agents/channel/openapi/v1/{channelId}/chat/user-input/answer` | 提交用户回答 / Submit a user answer | UserInputAnswerInput | OperationResult |

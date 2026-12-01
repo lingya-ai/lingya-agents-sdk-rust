@@ -18,5 +18,6 @@ Generated from the operation manifest. Operation IDs identify the wire contract,
 | `pauseGoal` | `POST /api/agents/channel/openapi/v1/{channelId}/chat/conversations/{conversationId}/goal/pause` | 暂停目标 / Pause goal | AgentGoalRefInput | AgentGoal |
 | `resumeGoal` | `POST /api/agents/channel/openapi/v1/{channelId}/chat/conversations/{conversationId}/goal/resume` | 恢复目标 / Resume goal | AgentGoalRefInput | AgentGoal |
 | `clearGoal` | `POST /api/agents/channel/openapi/v1/{channelId}/chat/conversations/{conversationId}/goal/clear` | 清除目标 / Clear goal | AgentGoalRefInput | AgentGoal |
+| `transcribeSpeech` | `POST /api/agents/channel/openapi/v1/{channelId}/chat/speech/transcriptions` | 转写已上传音频 / Transcribe an uploaded audio file | SpeechTranscriptionInput | SpeechTranscription |
 
 高级订阅 subscribeChatEvents / subscribe_chat_events 默认 SSE，可选择 WebSocket；原 stream 方法兼容保留。SSE 收到 End 后立即关闭，WebSocket complete/1000 正常结束且不补造 End。

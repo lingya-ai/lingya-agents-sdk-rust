@@ -82,7 +82,10 @@ async fn all_real_endpoints() -> Result<(), Box<dyn Error>> {
             .unwrap_or_else(|| "lingya-rust-sdk-all-endpoints".into()),
     )?;
     let mut coverage = Coverage::new(user);
-    let first_input = AiChatInput::new("仅回复英文 OK".into());
+    let first_input = AiChatInput {
+        query: Some("仅回复英文 OK".to_owned()),
+        ..Default::default()
+    };
     let first: AiChatSubmission = success!(
         coverage,
         Method::POST,
@@ -109,8 +112,9 @@ async fn all_real_endpoints() -> Result<(), Box<dyn Error>> {
     scenario?;
     cleanup_result?;
 
-    assert_eq!(coverage.seen.len(), 64);
-    assert_eq!(coverage.seen, published_endpoints()?);
+    let published = published_endpoints()?;
+    assert_eq!(coverage.seen.len(), published.len());
+    assert_eq!(coverage.seen, published);
     Ok(())
 }
 
@@ -398,7 +402,10 @@ async fn run_scenario(
         coverage.user.events().get_chat_events_batch(&batch_input)
     );
 
-    let second_input = AiChatInput::new("再次仅回复英文 OK".into());
+    let second_input = AiChatInput {
+        query: Some("再次仅回复英文 OK".to_owned()),
+        ..Default::default()
+    };
     let second: AiChatSubmission = success!(
         coverage,
         Method::POST,

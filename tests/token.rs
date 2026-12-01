@@ -56,7 +56,10 @@ async fn concurrent_requests_get_independent_tokens_and_presign_never_issues() {
     let (base, task) = server(vec![(201, "application/json", SUBMISSION); 2]);
     let count = Arc::new(AtomicUsize::new(0));
     let client = AgentsClient::with_auth(base, "channel", auth(&count)).unwrap();
-    let input = AiChatInput::new("hello".into());
+    let input = AiChatInput {
+        query: Some("hello".to_owned()),
+        ..Default::default()
+    };
     let chat = client.chat();
     let (first, second) = futures_util::join!(chat.create_chat(&input), chat.create_chat(&input));
     first.unwrap();
@@ -92,7 +95,10 @@ async fn authentication_errors_do_not_retry_and_manual_retry_issues_again() {
     for expected in 1..=2 {
         assert!(client
             .chat()
-            .create_chat(&AiChatInput::new("hello".into()))
+            .create_chat(&AiChatInput {
+                query: Some("hello".to_owned()),
+                ..Default::default()
+            })
             .await
             .is_err());
         assert_eq!(count.load(Ordering::SeqCst), expected);
@@ -114,7 +120,10 @@ async fn hmac_options_bind_identity_and_keep_token_headers_absent() {
     .unwrap();
     client
         .chat()
-        .create_chat(&AiChatInput::new("hello".into()))
+        .create_chat(&AiChatInput {
+            query: Some("hello".to_owned()),
+            ..Default::default()
+        })
         .await
         .unwrap();
     let request = task.join().unwrap().remove(0).to_lowercase();
@@ -136,7 +145,10 @@ async fn invalid_tokens_and_callback_errors_are_redacted_without_sending() {
         .unwrap();
         let error = client
             .chat()
-            .create_chat(&AiChatInput::new("hello".into()))
+            .create_chat(&AiChatInput {
+                query: Some("hello".to_owned()),
+                ..Default::default()
+            })
             .await
             .unwrap_err();
         assert!(matches!(error, ApiError::InvalidInput(_)));
@@ -152,7 +164,10 @@ async fn invalid_tokens_and_callback_errors_are_redacted_without_sending() {
     .unwrap();
     let error = client
         .chat()
-        .create_chat(&AiChatInput::new("hello".into()))
+        .create_chat(&AiChatInput {
+            query: Some("hello".to_owned()),
+            ..Default::default()
+        })
         .await
         .unwrap_err();
     assert!(!format!("{error:?}").contains("secret-token"));

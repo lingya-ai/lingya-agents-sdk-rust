@@ -23,6 +23,7 @@ Name | Type | Description | Notes
 **completed_time** | Option<**chrono::DateTime<chrono::FixedOffset>**> | 字段 completedTime / completed time field。 | [optional]
 **last_update_time** | **chrono::DateTime<chrono::FixedOffset>** | 最后更新时间 / last update time。 |
 **cancellable** | **bool** | 字段 cancellable / cancellable field。 |
+**kind** | Option<**Kind**> | 字段 kind / kind field。 (enum: ASYNC_SUBAGENT, COLLABORATION_CHILD) | [optional]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

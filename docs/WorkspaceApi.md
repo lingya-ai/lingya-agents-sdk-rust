@@ -8,4 +8,5 @@ Generated from the operation manifest. Operation IDs identify the wire contract,
 | --- | --- | --- | --- | --- |
 | `listWorkspaceArtifacts` | `GET /api/agents/channel/openapi/v1/{channelId}/chat/conversations/{conversationId}/workspace/files` | 分页查询工作区制品 / List workspace artifacts | — | WorkspaceArtifactList |
 | `getWorkspaceFilePreview` | `GET /api/agents/channel/openapi/v1/{channelId}/chat/conversations/{conversationId}/workspace/files/preview` | 创建工作区文件预览地址 / Create a workspace file preview URL | — | PreSignedReadUrl |
+| `listWorkspaceFileVersions` | `GET /api/agents/channel/openapi/v1/{channelId}/chat/conversations/{conversationId}/workspace/files/versions` | 查询工作区文件版本 / List workspace file versions | — | WorkspaceFileVersionPage |
 

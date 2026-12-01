@@ -17,5 +17,9 @@ Generated from the operation manifest. Operation IDs identify the wire contract,
 | `cancelConversationSubagent` | `DELETE /api/agents/channel/openapi/v1/{channelId}/chat/conversations/{conversationId}/subagents/{subagentTaskId}` | 取消子 Agent 任务 / Cancel a subagent task | — | SubagentTask |
 | `getConversationSubagentResult` | `GET /api/agents/channel/openapi/v1/{channelId}/chat/conversations/{conversationId}/subagents/{subagentTaskId}/result` | 读取子 Agent 结果 / Get a subagent result | — | SubagentTaskResult |
 | `cancelQueuedMessage` | `DELETE /api/agents/channel/openapi/v1/{channelId}/chat/conversations/{conversationId}/messages/{messageId}/queue` | 取消排队消息 / Cancel a queued message | — | ConversationMessage |
+| `updateQueuedMessage` | `PATCH /api/agents/channel/openapi/v1/{channelId}/chat/conversations/{conversationId}/messages/{messageId}/queue` | 调整排队消息 / Update a queued message | AgentQueueActionInput | ConversationMessage |
 | `syncConversationMessages` | `GET /api/agents/channel/openapi/v1/{channelId}/chat/conversations/{conversationId}/messages/sync` | 增量同步消息 / Sync conversation messages | — | ConversationMessageSync |
+| `getCollaborationChildConversation` | `GET /api/agents/channel/openapi/v1/{channelId}/chat/conversations/{conversationId}/collaboration/children/{childConversationId}` | 读取协作子会话 / Get a collaboration child conversation | — | CollaborationChildConversation |
+| `getCollaborationChildEventsBatch` | `POST /api/agents/channel/openapi/v1/{channelId}/chat/conversations/{conversationId}/collaboration/children/{childConversationId}/events/batch` | 批量读取协作子会话事件 / Get collaboration child events in batch | AiChatEventsBatchInput | AiChatEventsBatch |
+| `syncCollaborationChildMessages` | `GET /api/agents/channel/openapi/v1/{channelId}/chat/conversations/{conversationId}/collaboration/children/{childConversationId}/messages/sync` | 增量同步协作子会话消息 / Sync collaboration child messages | — | ConversationMessageSync |
 
