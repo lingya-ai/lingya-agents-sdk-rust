@@ -353,6 +353,15 @@ pub struct ListWorkspaceFileVersionsOptions {
     pub include_deleted: Option<bool>,
 }
 
+/// 查询客户端工具挂起状态 / Get client-tool call status 的查询参数和请求头。 / Query values and headers for `get_client_tool_status`.
+#[derive(Clone, Debug)]
+pub struct GetClientToolStatusOptions {
+    /// 会话 ID；必须属于当前外部用户。 / Conversation ID owned by the current external user.
+    pub conversation_id: String,
+    /// 用户消息 ID；必须属于指定会话。 / User-message ID owned by the specified conversation.
+    pub message_id: String,
+}
+
 /// configuration 分组的 channel 绑定接口。 / Channel-bound configuration operations.
 pub struct ConfigurationApi<'a> {
     client: &'a AgentsUserClient,
@@ -1892,6 +1901,49 @@ impl<'a> InteractionsApi<'a> {
         );
         self.client
             .request_model_internal(Method::GET, &suffix, None, &[])
+            .await
+    }
+
+    /// 查询客户端工具挂起状态 / Get client-tool call status
+    ///
+    /// * `call_id` - 等待执行的客户端工具调用 ID。 / Pending client-tool call ID.
+    /// * `conversation_id` - 会话 ID；必须属于当前外部用户。 / Conversation ID owned by the current external user.
+    /// * `message_id` - 用户消息 ID；必须属于指定会话。 / User-message ID owned by the specified conversation.
+    pub async fn get_client_tool_status(
+        &self,
+        call_id: &str,
+        options: &GetClientToolStatusOptions,
+    ) -> Result<models::ClientToolCallStatusOutput, ApiError> {
+        let suffix = format!("/client-tool/{}/status", encode_path_segment(call_id));
+        let mut query = Vec::new();
+        query.push(QueryParameter::new(
+            "conversationId",
+            options.conversation_id.to_string(),
+        ));
+        query.push(QueryParameter::new(
+            "messageId",
+            options.message_id.to_string(),
+        ));
+        self.client
+            .request_model_internal(Method::GET, &suffix, None, &query)
+            .await
+    }
+
+    /// 提交客户端工具执行结果 / Submit client-tool execution result
+    ///
+    /// * `input` - 提交客户端工具执行结果 / Submit client-tool execution result 的强类型请求体。 / Typed request body for `submit_client_tool_result`.
+    pub async fn submit_client_tool_result(
+        &self,
+        input: &models::ClientToolResultInput,
+    ) -> Result<models::ClientToolResultOutput, ApiError> {
+        let suffix = "/client-tool/result".to_owned();
+        self.client
+            .request_model_internal(
+                Method::POST,
+                &suffix,
+                Some(serde_json::to_string(input)?),
+                &[],
+            )
             .await
     }
 }

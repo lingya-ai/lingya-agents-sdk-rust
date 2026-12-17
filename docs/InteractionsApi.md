@@ -11,4 +11,6 @@ Generated from the operation manifest. Operation IDs identify the wire contract,
 | `getUserInputStatus` | `GET /api/agents/channel/openapi/v1/{channelId}/chat/user-input/{questionId}/status` | 查询用户问答状态 / Get user-input status | — | UserInputStatus |
 | `answerUserInput` | `POST /api/agents/channel/openapi/v1/{channelId}/chat/user-input/answer` | 提交用户回答 / Submit a user answer | UserInputAnswerInput | OperationResult |
 | `getMessagePlanStatus` | `GET /api/agents/channel/openapi/v1/{channelId}/chat/conversations/{conversationId}/messages/{messageId}/plan/status` | 查询消息计划审批状态 / Get message plan status | — | PlanStatus |
+| `getClientToolStatus` | `GET /api/agents/channel/openapi/v1/{channelId}/chat/client-tool/{callId}/status` | 查询客户端工具挂起状态 / Get client-tool call status | — | ClientToolCallStatusOutput |
+| `submitClientToolResult` | `POST /api/agents/channel/openapi/v1/{channelId}/chat/client-tool/result` | 提交客户端工具执行结果 / Submit client-tool execution result | ClientToolResultInput | ClientToolResultOutput |
 

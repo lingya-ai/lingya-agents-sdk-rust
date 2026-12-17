@@ -13,6 +13,9 @@ Name | Type | Description | Notes
 **reference_conversations** | Option<[**Vec<models::ConversationReferenceInput>**](ConversationReferenceInput.md)> | 本条消息显式引用的历史会话；只表达意图，不授予读取权限。 / Historical conversations explicitly referenced by this message; intent only and grants no read access. | [optional]
 **conversation_group_id** | Option<**i64**> | 字段 conversationGroupId / conversation group id field。 | [optional]
 **client_message_id** | Option<**String**> | 字段 clientMessageId / client message id field。 | [optional]
+**image_edit_intents** | Option<[**Vec<models::ImageEditIntentInput>**](ImageEditIntentInput.md)> | 结构化图片编辑意图列表（最多 16 条）。 / Structured image-edit intents (at most 16 items). | [optional]
+**client_tools** | Option<[**Vec<models::ClientToolDefinitionInput>**](ClientToolDefinitionInput.md)> | 本回合可用的客户端工具定义；仅当前请求生效，不跨回合持久保存，且在计划模式/目标模式/插队模式下受限。 / Client-side tool definitions available for this turn only; not persisted across turns and restricted in plan, goal, and steer modes. | [optional]
+**client_context** | Option<[**models::ClientContextInput**](ClientContextInput.md)> | 宿主当前状态快照（如表单值与修订号），每回合动态注入模型消息而不写入系统提示词。 / Current host state snapshot (such as form values and revision) injected dynamically per turn without mutating the system prompt. | [optional]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
