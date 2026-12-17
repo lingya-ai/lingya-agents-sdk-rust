@@ -219,7 +219,7 @@
     "openapi/endpoints.json": "4bb04152b169654b7875a6a4b300dadfd48eb6e98213280e856ded9d3dfa55ec",
     "openapi/lingya-agents-v1.yaml": "2d366129dd1af0d387bfbebb6a04d5a086a045cce8c480efc1e66f320129527c",
     "openapi/transports.json": "dfb329346a3fa59fd1c0cfee60b1501fb2316b491d15354b79bd5c71e9b5980c",
-    "scripts/generate_bound_api.py": "8e53b98ecd83bed79ed2f043c8f27a9801410505ab773e82b8003791cb856ade",
+    "scripts/generate_bound_api.py": "a96b3e3618e9972358d6a0914c4d0bacf0b2aee90d0e4d29a28a17b96bd14912",
     "src/bound_api.rs": "0494136cf9cb49785347c0cab871de56408a7bbfa8371bc8ecb416675f34712e",
     "src/client.rs": "f6dc19f459a9ecac2ea96daf6e33b3cf50b27489ee999318351bfe6f5c99c105",
     "src/events.rs": "49915859c8901893604063804a0a9a4af4618272d3e25388b52f543c819f3850",
