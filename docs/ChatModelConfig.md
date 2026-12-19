@@ -13,6 +13,7 @@ Name | Type | Description | Notes
 **support_image** | **bool** | 字段 supportImage / support image field。 |
 **support_video** | **bool** | 字段 supportVideo / support video field。 |
 **thinking_mode** | **bool** | 字段 thinkingMode / thinking mode field。 |
+**thinking_config** | Option<[**models::ThinkingCapabilityConfig**](ThinkingCapabilityConfig.md)> | 字段 thinkingConfig / thinking config field。 | [optional]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

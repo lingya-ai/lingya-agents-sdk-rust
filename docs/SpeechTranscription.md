@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **state** | **State** | 字段 state / state field。 (enum: RUNNING, DONE, FAILED) |
 **text** | Option<**String**> | 字段 text / text field。 |
 **duration_millis** | Option<**i64**> | 字段 durationMillis / duration millis field。 |
-**provider** | Option<**Provider**> | 字段 provider / provider field。 (enum: ONNX_SENSEVOICE, DEEPSEEK) |
+**provider** | Option<**Provider**> | 字段 provider / provider field。 (enum: onnx_sensevoice, deepseek, tencent_cloud) |
 **failure_code** | Option<**String**> | 字段 failureCode / failure code field。 |
 **failure_message** | Option<**String**> | 字段 failureMessage / failure message field。 |
 
