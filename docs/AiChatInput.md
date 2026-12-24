@@ -16,6 +16,7 @@ Name | Type | Description | Notes
 **image_edit_intents** | Option<[**Vec<models::ImageEditIntentInput>**](ImageEditIntentInput.md)> | 结构化图片编辑意图列表（最多 16 条）。 / Structured image-edit intents (at most 16 items). | [optional]
 **client_tools** | Option<[**Vec<models::ClientToolDefinitionInput>**](ClientToolDefinitionInput.md)> | 本回合可用的客户端工具定义；仅当前请求生效，不跨回合持久保存，且在计划模式/目标模式/插队模式下受限。 / Client-side tool definitions available for this turn only; not persisted across turns and restricted in plan, goal, and steer modes. | [optional]
 **client_context** | Option<[**models::ClientContextInput**](ClientContextInput.md)> | 宿主当前状态快照（如表单值与修订号），每回合动态注入模型消息而不写入系统提示词。 / Current host state snapshot (such as form values and revision) injected dynamically per turn without mutating the system prompt. | [optional]
+**placement** | Option<[**models::AgentMessagePlacementIntent**](AgentMessagePlacementIntent.md)> | 提交消息时请求的投递位置意图（QUEUE 或 STEER）；缺省按 QUEUE 排队，服务端可能按活动回合与模式限制降级为排队。 / Requested message placement intent (QUEUE or STEER); defaults to QUEUE and may fall back to queueing depending on turn state and mode restrictions. | [optional]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

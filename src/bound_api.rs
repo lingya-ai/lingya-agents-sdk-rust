@@ -148,6 +148,8 @@ pub struct ListConversationMessagesOptions {
     pub order_null_handling: Option<NullOrdering>,
     /// 标题或正文检索关键字。 / Title or content search keyword.
     pub keyword: Option<String>,
+    /// 是否隐藏已由插队事件内联承载的插队消息；默认 false。 / Whether to hide steering messages already inlined into parent turn events; defaults to false.
+    pub hide_inlined_steering: Option<bool>,
 }
 
 /// 分页查询异步任务 / List asynchronous tasks 的查询参数和请求头。 / Query values and headers for `list_conversation_async_tasks`.
@@ -321,6 +323,8 @@ pub struct GetCollaborationChildConversationOptions {
     pub order_null_handling: Option<NullOrdering>,
     /// 标题或正文检索关键字。 / Title or content search keyword.
     pub keyword: Option<String>,
+    /// 是否隐藏已由插队事件内联承载的插队消息；默认 false。 / Whether to hide steering messages already inlined into parent turn events; defaults to false.
+    pub hide_inlined_steering: Option<bool>,
 }
 
 /// 增量同步协作子会话消息 / Sync collaboration child messages 的查询参数和请求头。 / Query values and headers for `sync_collaboration_child_messages`.
@@ -1308,6 +1312,7 @@ impl<'a> MessagesApi<'a> {
     /// * `order_direction` - 排序方向。 / Sort direction.
     /// * `order_null_handling` - 空值排序策略。 / Null ordering strategy.
     /// * `keyword` - 标题或正文检索关键字。 / Title or content search keyword.
+    /// * `hide_inlined_steering` - 是否隐藏已由插队事件内联承载的插队消息；默认 false。 / Whether to hide steering messages already inlined into parent turn events; defaults to false.
     pub async fn list_conversation_messages(
         &self,
         conversation_id: &str,
@@ -1335,6 +1340,12 @@ impl<'a> MessagesApi<'a> {
         }
         if let Some(value) = &options.keyword {
             query.push(QueryParameter::new("keyword", value.as_str()));
+        }
+        if let Some(value) = &options.hide_inlined_steering {
+            query.push(QueryParameter::new(
+                "hideInlinedSteering",
+                value.to_string(),
+            ));
         }
         self.client
             .request_model_internal(Method::GET, &suffix, None, &query)
@@ -1661,6 +1672,7 @@ impl<'a> MessagesApi<'a> {
     /// * `order_direction` - 排序方向。 / Sort direction.
     /// * `order_null_handling` - 空值排序策略。 / Null ordering strategy.
     /// * `keyword` - 标题或正文检索关键字。 / Title or content search keyword.
+    /// * `hide_inlined_steering` - 是否隐藏已由插队事件内联承载的插队消息；默认 false。 / Whether to hide steering messages already inlined into parent turn events; defaults to false.
     pub async fn get_collaboration_child_conversation(
         &self,
         conversation_id: &str,
@@ -1690,6 +1702,12 @@ impl<'a> MessagesApi<'a> {
         }
         if let Some(value) = &options.keyword {
             query.push(QueryParameter::new("keyword", value.as_str()));
+        }
+        if let Some(value) = &options.hide_inlined_steering {
+            query.push(QueryParameter::new(
+                "hideInlinedSteering",
+                value.to_string(),
+            ));
         }
         self.client
             .request_model_internal(Method::GET, &suffix, None, &query)
