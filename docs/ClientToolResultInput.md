@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **output** | Option<**std::collections::HashMap<String, serde_json::Value>**> | 客户端返回的结构化结果对象（序列化后不超过 32 KiB）。 / Structured result object returned by the client (at most 32 KiB serialized). | [optional]
 **error_message** | Option<**String**> | 字段 errorMessage / error message field。 | [optional]
 **updated_context** | Option<[**models::ClientContextInput**](ClientContextInput.md)> | 字段 updatedContext / updated context field。 | [optional]
+**updated_tools** | Option<[**Vec<models::ClientToolDefinitionInput>**](ClientToolDefinitionInput.md)> | 可选的更新后客户端工具列表（如页面跳转后新路由挂载的表单工具，最多 20 个，总大小不超过 128 KiB），供同回合后续推理立即可用。 / Optional updated client-tool definitions (such as form tools mounted on a navigated route, at most 20 items and 128 KiB serialized) immediately available to subsequent reasoning in the same turn. | [optional]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
