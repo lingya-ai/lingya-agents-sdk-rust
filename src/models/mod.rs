@@ -93,6 +93,8 @@ pub mod boolean_chart_column;
 pub use self::boolean_chart_column::BooleanChartColumn;
 pub mod cancel_conversation_schedule_input;
 pub use self::cancel_conversation_schedule_input::CancelConversationScheduleInput;
+pub mod chart_boxplot_columns;
+pub use self::chart_boxplot_columns::ChartBoxplotColumns;
 pub mod chart_column_data;
 pub use self::chart_column_data::ChartColumnData;
 pub mod chart_number_format;
